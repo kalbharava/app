@@ -513,6 +513,47 @@ async def shutdown_db_client():
 async def init_seed_data():
     # Check if data already exists
     existing_issues = await db.issues.count_documents({})
+    existing_users = await db.users.count_documents({})
+    
+    # Create demo users if they don't exist
+    if existing_users == 0:
+        demo_users = [
+            {
+                "id": "demo-citizen-001",
+                "email": "citizen@demo.com",
+                "name": "Demo Citizen",
+                "role": "citizen",
+                "created_at": datetime.now(timezone.utc),
+                "password_hash": hash_password("password123")
+            },
+            {
+                "id": "demo-officer-001", 
+                "email": "officer@demo.com",
+                "name": "Demo Officer",
+                "role": "municipal_officer",
+                "created_at": datetime.now(timezone.utc),
+                "password_hash": hash_password("password123")
+            },
+            {
+                "id": "demo-admin-001",
+                "email": "admin@demo.com", 
+                "name": "Demo Admin",
+                "role": "admin",
+                "created_at": datetime.now(timezone.utc),
+                "password_hash": hash_password("password123")
+            },
+            {
+                "id": "demo-contractor-001",
+                "email": "contractor@demo.com",
+                "name": "Demo Contractor", 
+                "role": "contractor",
+                "created_at": datetime.now(timezone.utc),
+                "password_hash": hash_password("password123")
+            }
+        ]
+        await db.users.insert_many(demo_users)
+        logger.info("Demo users created successfully")
+    
     if existing_issues > 0:
         return
     
