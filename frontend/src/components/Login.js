@@ -20,6 +20,15 @@ const Login = () => {
     }
   }, [user, navigate]);
 
+  const quickLogin = async (email, password) => {
+    setLoading(true);
+    const success = await login(email, password);
+    if (success) {
+      navigate('/');
+    }
+    setLoading(false);
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
