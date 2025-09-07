@@ -81,7 +81,7 @@ class Issue(BaseModel):
     priority: str = "Medium"  # Critical, High, Medium, Low
     status: str = "Reported"  # Reported, Assigned, In Progress, Resolved, Closed
     location: Location
-    reporter: Optional[Dict[str, str]] = None
+    reporter: Optional[Dict[str, Optional[str]]] = None
     reported_date: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     assigned_to: Optional[str] = None
     department: Optional[str] = None
