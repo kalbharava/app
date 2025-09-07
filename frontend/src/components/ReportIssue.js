@@ -44,6 +44,14 @@ const LocationPicker = ({ position, setPosition }) => {
 const ReportIssue = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
+
+  // Redirect to login if not authenticated
+  React.useEffect(() => {
+    if (!user) {
+      toast.error('Please login to report issues');
+      navigate('/login');
+    }
+  }, [user, navigate]);
   const [formData, setFormData] = useState({
     title: '',
     description: '',
